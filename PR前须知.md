@@ -1,5 +1,5 @@
 
-### What should you do before making a pull request? 提pull request之前应该做些什么？
+### What should you do before making a pull request? <br />提pull request之前应该做些什么？
 
 1. `npm run dev [compoent]` 确保所修改的组件，所有demo功能正常；
 2. `npm run dev [compoent]` 查看配置项面板，确保所修改的组件，配置功能正常；
