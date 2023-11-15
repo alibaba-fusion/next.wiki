@@ -1,6 +1,6 @@
 - [**Home**](/alibaba-fusion/next/wiki)
 - Usage
-  - [**Quick start**](./QuickStart)
+  - [**Quick start**](./Quick\ start)
 - Contributing
 
 - Maintaining
