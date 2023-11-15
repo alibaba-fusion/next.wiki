@@ -1,1 +1,1 @@
-(Alibaba Fusion Design)[https://fusion.design/]
+[Alibaba Fusion Design](https://fusion.design/)
