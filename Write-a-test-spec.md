@@ -60,6 +60,23 @@ it('demo', function() {
 });
 ```
 
+### 触发事件
+使用 react-dom/test-utils 工具类来触发事件
+```js
+import ReactTestUtils from 'react-dom/test-utils';
+it('demo', function() {
+    // ...
+    const btnElement = rootNode.querySelector('.next-btn');
+    // 鼠标事件
+    ReactTestUtils.Simulate.click(btnElement);
+    ReactTestUtils.Simulate.mouseEnter(btnElement);
+    // 滚动事件
+    const div = rootNode.querySelector('...');
+    div.scrollLeft = 100;
+    ReactTestUtils.Simulate.scroll(btn);
+});
+```
+
 ## Test spec demo（@alifd/next<=1.26）
 ```js
 import React, { useState } from 'react';
