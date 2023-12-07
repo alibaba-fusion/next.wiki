@@ -5,6 +5,60 @@
 4. 简短：尽量少的代码
 5. 无副作用：运行完毕后，无副作用影响其它用例
 
+## 最佳实践片段
+
+### for @alifd/next<=1.26
+
+#### 渲染组件
+```js
+import React, { useState } from 'react';
+import Enzyme, { mount } from 'enzyme';
+import Adapter from 'enzyme-adapter-react-16';
+
+Enzyme.configure({ adapter: new Adapter() });
+
+describe('Demo', function() {
+    it('渲染组件', function() {
+        const div = document.createElement('div');
+        document.body.appendChild(div);
+        const wrapper = mount(<div></div>, { attachTo: div }); // 渲染到document中
+
+        // ...编写用例代码...
+
+        // 清除副作用
+        wrapper.unmount();
+        document.body.removeChild(div);
+    });
+})
+
+```
+
+#### 变化状态
+
+##### 不保留组件实例情况下
+```js
+it('demo', function() {
+    const wrapper = mount(<Button>btn</Button>, {attachTo: ...});
+    // setProps会先销毁再挂载
+    wrapper.setProps({ size: 'small' });
+});
+
+```
+
+##### 保留组件实例情况下
+```js
+it('demo', function() {
+    const ref = { current: null };
+    function Demo() {
+        const [size, setSize] = useState('small');
+        ref.current = { setSize };
+        return <Button size={size}>btn</Button>
+    }
+    const wrapper = mount(<Demo/>, {attachTo: ...});
+    // 调整组件内部状态，保留组件实例
+    ref.current.setSize('large');
+});
+```
 
 ## Test spec demo（@alifd/next<=1.26）
 ```js
