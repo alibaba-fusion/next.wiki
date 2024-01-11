@@ -10,11 +10,17 @@ Next组件库经过长期发展，已经有了很重的历史包袱，技术架�
 - 测试用例稳定有效
 - 代码风格一致
 
+# 待改造组件列表
+[](https://github.com/alibaba-fusion/next/issues?q=is:open+is:issue+label:%22Technical+Upgrade%22+no:assignee)
+
 # 升级点
 - [TS 化](#TS-化)
-- 文档优化
-- 测试工具升级，用例优化
+- [文档优化](#文档优化)
+- [测试工具升级，用例优化](#测试工具升级，用例优化)
 
 ## TS 化
 
+## 文档优化
+
+## 测试工具升级，用例优化
 
