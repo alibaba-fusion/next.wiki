@@ -40,6 +40,7 @@
 7. 如果一次 pull request 涉及到多次提交，请对提交记录进行 rebase 操作，缩减为一条提交记录
 
 ## 开发流程
+环境准备 `node 16`、 `npm 8`
 
 1. 将代码 fork 到自己的 github 仓库 (在 https://github.com/alibaba-fusion/next 上，点击右上角 fork 按钮)
 2. 使用 Gitpod, 一个源自 GitHub 的免费在线代码编辑工具
