@@ -5,5 +5,5 @@
   - [**FAQ**](FAQ)
   - [**主题**](主题)
 - Contributing
-  - [**Guide**](Contributing)
+  - [**Guide**](Contributing-Guide)
 - Maintaining
