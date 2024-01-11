@@ -50,3 +50,26 @@ git commit -m 'refactor(DatePicker): rename to ts'
 ### 示例
 
 #### 组件入口导出示例
+参考：[components/button/index.tsx](https://github.com/alibaba-fusion/next/blob/master/components/button/index.tsx)
+
+```typescript
+import * as React from 'react';
+import ConfigProvider from '../config-provider';
+// src/radio/types.ts 内集中放置radio相关所有类型
+import type { RadioProps, RadioState, RadioShape, RadioGroupProps } from './types';
+// 子组件 Group
+import Group from './group';
+
+class Radio extends React.Component<RadioProps, RadioState> {
+  static Group = Group;
+  // ...
+  render() {}
+};
+
+// 导出组件Props，以及其他原先在 types/radio/index.d.ts 里导出的类型，例如RadioShape
+export type { RadioProps, RadioGroupProps, RadioShape };
+
+// default 导出组件实现
+export default ConfigProvider.config(Radio);
+
+```
