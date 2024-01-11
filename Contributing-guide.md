@@ -122,5 +122,5 @@ x 位：包含有 break change 变更的大版本，一般周期一到两年
 
 ## 我们正在做并欢迎 PR 的清单
 
-1. [Easy Issues](Easy-Issues)
-2. [组件技术升级](Tech-Upgrade)
+1. [Easy Issues](Easy-issues)
+2. [组件技术升级](Tech-upgrade)
