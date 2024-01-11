@@ -8,9 +8,9 @@ Next组件库经过长期发展，已经有了很重的历史包袱，技术架�
 
 # 升级原则
 - 向前完全兼容性
+- TS 类型明确
 - 文档清晰完备
 - 测试用例稳定有效
-- 代码风格一致
 
 # 待改造组件列表
 [https://github.com/alibaba-fusion/next/issues?q=is:open+is:issue+label:%22Technical+Upgrade%22+no:assignee](https://github.com/alibaba-fusion/next/issues?q=is:open+is:issue+label:%22Technical+Upgrade%22+no:assignee)
