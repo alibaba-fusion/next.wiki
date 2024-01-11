@@ -41,6 +41,10 @@ git commit -m 'refactor(DatePicker): rename to ts'
   - named 导出原先 `components/*/index.d.ts` 导出的其它类型
   - [查看示例](#组件入口导出示例)
 ### 3. 类型校验
+```bash
+# 仅检查 date-picker 目录内的 TS 类型
+npm run check:types date-picker
+```
 ## 文档优化
 
 ## 测试工具升级，用例优化
@@ -53,7 +57,7 @@ git commit -m 'refactor(DatePicker): rename to ts'
 参考：[components/button/index.tsx](https://github.com/alibaba-fusion/next/blob/master/components/button/index.tsx)
 
 ```typescript
-import * as React from 'react';
+import React from 'react';
 import ConfigProvider from '../config-provider';
 // src/radio/types.ts 内集中放置radio相关所有类型
 import type { RadioProps, RadioState, RadioShape, RadioGroupProps } from './types';
