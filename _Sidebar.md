@@ -6,4 +6,5 @@
   - [**主题**](主题)
 - Contributing
   - [**Guide**](Contributing-guide)
+  - [**Tech upgrade**](Tech-upgrade)
 - Maintaining
