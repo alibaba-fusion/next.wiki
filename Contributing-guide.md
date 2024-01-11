@@ -123,5 +123,5 @@ x 位：包含有 break change 变更的大版本，一般周期一到两年
 
 ## 我们正在做并欢迎 PR 的清单
 
-1. [Easy Issues](Easy-issues)
+1. [Easy to solve issues](https://github.com/alibaba-fusion/next/issues?q=is:open+is:issue+label:%22Easy+to+solve%22+label:%22PR+welcome%22)
 2. [组件技术升级](Tech-upgrade)
