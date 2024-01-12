@@ -78,9 +78,9 @@ For 属性定义
 | @returns | 描述该函数属性的返回值，中英文用 - 分隔 | block | 否 | @returns 是否为空数组 - is empty array |
 
 其他说明
-- 参考 \_\_docs\_\_/index.md 文档内 API 章节，根据其内 api 的描述在对应 Props 类型中添加 TSDoc
+- 参考 `\_\_docs\_\_/index.md` 文档内 API 章节，根据其内 api 的描述在对应 Props 类型中添加 TSDoc
 - 原先未在 index.md 中声明的属性，添加 @skip 标签
-- 英文文案优先参考 \_\_docs\_\_/index.en-us.md 内的
+- 英文文案优先参考 `\_\_docs\_\_/index.en-us.md` 内的
 - 过长属性描述使用 @remarks 标签承载，属性主要描述要求简短直接
 - TSDoc 内 HTML 特殊字符需要使用 `\` 转义
 
