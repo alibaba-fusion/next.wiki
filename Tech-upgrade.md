@@ -51,12 +51,12 @@ npm run check:types date-picker
 ```
 ## 文档优化
 ### 1. 描述文档优化
-针对 `components/*/__docs__/{index.md,index.en-us.md}` 文档内容的优化调整，可从语义准确性、错别字、歧义、排版等角度对文案进行酌情调整
+针对 `components/*/__docs__/{index.md,index.en-us.md}` 文档内容进行优化调整，可从语义准确性、错别字、歧义、排版等角度对文案进行酌情调整
 
 ### 2. 组件 API 声明方式改造
-由原先在组件 static propTypes 内通过 JSDoc 描述 api 的方式，改造为在组件 Props 类型中通过 TSDoc 形式描述 api 所有信息，最后在构建时解析生成到 index.md 内对应区域
+由原先在组件 `static propTypes` 内通过 JSDoc 描述 api 的方式，改造为在组件 Props 类型中通过 TSDoc 形式描述 api 所有信息，最后在构建时解析生成到 index.md 内对应 #API 区域
 
-这里添加了几个自定义的 TSDoc Tag 来定义哪些类型及哪些属性需要生成文档
+这里添加了几个自定义的 TSDoc Tag 来补充说明哪些类型及哪些属性生成文档时的细节
 
 For 类型定义
 | TSDoc标签 | 定义 | 类型 | 必填 | 格式示例 |
@@ -73,14 +73,20 @@ For 属性定义
 | @param | 描述该函数属性的参数，中英文用 - 分隔 | block | 否 | @param name - 名称 - username |
 | @returns | 描述该函数属性的返回值，中英文用 - 分隔 | block | 否 | @returns 是否为空数组 - is empty array |
 
-补充说明
+其他说明
 - 参考 __docs__/index.md 文档内 API 章节，根据其内 api 的描述在对应 Props 类型中添加 TSDoc
 - 原先未在 index.md 中声明的属性，添加 @skip 标签
 - 英文文案优先参考 __docs__/index.en-us.md 内的
 - 过长属性描述使用 @remarks 标签承载，属性主要描述要求简短直接
 - TSDoc 内 HTML 特殊字符需要使用 `\` 转义
 
+执行 API 生成脚本检验
+```bash
+npm run api date-picker
+```
+
 [Button API TSDoc 示例](https://github.com/alibaba-fusion/next/blob/master/components/button/types.ts)
+
 [组件API TSDoc参考示例](#TSDoc参考示例)
 
 
