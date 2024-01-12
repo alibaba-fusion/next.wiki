@@ -48,10 +48,13 @@ git commit -m 'refactor(DatePicker): rename to ts'
   - named 导出组件 Props 类型定义 `{组件名大驼峰}Props`，如：`export type { DatePickerProps }`
   - named 导出原先 `components/*/index.d.ts` 导出的其它类型
   - [查看示例](#组件入口导出示例)
+- 涉及其它组件的 API 直接引用即可，不要保留副本
+
 ### 3. 类型校验
 ```bash
 # 仅检查 date-picker 目录内的 TS 类型
 npm run check:types date-picker
+# 非本组件目录内的检查错误可以先忽略
 ```
 ## 文档优化
 ### 1. 描述文档优化
@@ -104,6 +107,13 @@ npm run api date-picker
 >
 > [普通用例改造参考](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/index-spec.tsx)
 
+### 用例改造要点
+- 移除旧的测试工具代码
+- 使用 Cypress 工具提供的 api 执行渲染、查询、断言、事件模拟等操作
+- 对存量用例进行 Review，修正补全无效或错误的用例
+- a11y-spec.tsx 用例使用工具类 `util/\_\_tests\_\_/a11y/validate`，参考 [`button a11y-spec.tsx`](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/a11y-spec.tsx)
+- 保证用例通过测试、ts 类型校验、eslint 校验
+
 ### 测试脚本
 ```bash
 # 在 headed 浏览器里执行测试
@@ -112,6 +122,8 @@ npm run test:head
 npm run test button
 # 在 headless 浏览器里执行所有组件测试
 npm run test
+# 校验组件 ts 类型、eslint、stylelint
+npm run check button
 ```
 
 ### Cypress API 使用参考
