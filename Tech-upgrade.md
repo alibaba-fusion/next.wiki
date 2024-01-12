@@ -85,12 +85,9 @@ For 属性定义
 npm run api date-picker
 ```
 
-[Button API TSDoc 示例](https://github.com/alibaba-fusion/next/blob/master/components/button/types.ts)
-
-[组件API TSDoc参考示例](#TSDoc参考示例)
-
-
-> 其它 TSDoc 参考: [https://tsdoc.org/](https://tsdoc.org/)
+> [Button API 示例](https://github.com/alibaba-fusion/next/blob/master/components/button/types.ts)
+> [组件API TSDoc参考示例](#TSDoc参考示例)
+> TSDoc 参考: [https://tsdoc.org/](https://tsdoc.org/)
 
 ## 测试工具升级，用例优化
 
