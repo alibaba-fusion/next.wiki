@@ -100,8 +100,9 @@ npm run api date-picker
 
 考虑到切换成本与体验，经考虑采用 `cypress` 社区版本作为组件库的测试框架，其同样采用 Mocha bdd syntax，并且有很优秀的异步支持，很容易以简洁的代码写出有效的用例，而不需要关心太多延迟、动画、渲染时机等异步问题。
 
-[a11y-spec.tsx 改造参考](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/a11y-spec.tsx)
-[普通用例改造参考](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/index-spec.tsx)
+> [Accessibility 用例改造参考](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/a11y-spec.tsx)
+>
+> [普通用例改造参考](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/index-spec.tsx)
 
 ### 测试脚本
 ```bash
