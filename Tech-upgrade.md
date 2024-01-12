@@ -18,10 +18,14 @@ Next组件库经过长期发展，已经有了很重的历史包袱，技术架�
 # 升级指引
 
 ## 升级点
+- 目录优化（已完成）
+  将每个组件相关的文档、测试用例、源码都放在同一个目录下维护，以便快速地寻找相关代码
 - [TS 化](#TS-化)
+  全面使用 TS 语言编写，一方面在老代码类型补全过程中发现潜在问题，另一方面完善组件库类型提示，解决以前手动维护类型带来的缺失、错误类型和额外成本，再者通过静态类型检查提升组件库稳定性
 - [文档优化](#文档优化)
+  一方面对存量文档进行文案优化和Demo更新，另一方面通过 TSDoc 维护组件 api，减少手动维护 api 带来的问题。
 - [测试工具升级，用例优化](#测试工具升级，用例优化)
-
+  一方面解决现存测试工具稳定性、兼容性问题，另一方面对存量用例进行回归改造，保证用例书写规范、目的清晰、验证有效
 ## TS 化
 ### 1. 重命名
 ```bash
@@ -46,6 +50,30 @@ git commit -m 'refactor(DatePicker): rename to ts'
 npm run check:types date-picker
 ```
 ## 文档优化
+### 1. 描述文档优化
+针对 `components/*/__docs__/{index.md,index.en-us.md}` 文档内容的优化调整，可从语义准确性、错别字、歧义、排版等角度对文案进行酌情调整
+
+### 2. 组件 API 声明方式改造
+由原先在组件 static propTypes 内通过 JSDoc 描述 api 的方式，改造为在组件 Props 类型中通过 TSDoc 形式描述 api 所有信息，最后在构建时解析生成到 index.md 内对应区域
+
+这里添加了几个自定义的 TSDoc Tag 来定义哪些类型及哪些属性需要生成文档
+
+For 类型定义
+| TSDoc标签 | 定义 | 类型 | 格式示例 |
+| --- | --- | --- | --- |
+| @api | 声明该类型需要生成文档 | block | @api Button |
+| @order | 声明该类型在文档中的顺序 | block | @order 0 |
+
+For 属性定义
+| TSDoc标签 | 定义 | 类型 | 格式示例 |
+| --- | --- | --- | --- |
+| @en | 声明该属性的英文文档 | block | @en En description |
+| @skip | 声明该属性不需要生成文档 | modifier | @skip |
+| @version | 声明该属性开始支持的版本 | block | @version 1.27.x |
+| @param | 描述该函数属性的参数，中英文用 - 分隔 | block | @param name - 名称 - username |
+| @returns | 描述该函数属性的返回值，中英文用 - 分隔 | block | @returns 是否为空数组 - is empty array |
+
+> 其它 TSDoc 参考: [https://tsdoc.org/](https://tsdoc.org/)
 
 ## 测试工具升级，用例优化
 
