@@ -58,7 +58,7 @@ npm run check:types date-picker
 ```
 ## 文档优化
 ### 1. 描述文档优化
-针对 `components/*/\_\_docs\_\_/{index.md,index.en-us.md}` 文档内容进行优化调整，可从语义准确性、错别字、歧义、排版等角度对文案进行酌情调整
+针对 `components/*/__docs__/{index.md,index.en-us.md}` 文档内容进行优化调整，可从语义准确性、错别字、歧义、排版等角度对文案进行酌情调整
 
 ### 2. 组件 API 声明方式改造
 由原先在组件 `static propTypes` 内通过 JSDoc 描述 api 的方式，改造为在组件 Props 类型中通过 TSDoc 形式描述 api 所有信息，最后在构建时解析生成到 index.md 内对应 #API 区域
@@ -81,9 +81,9 @@ For 属性定义
 | @returns | 描述该函数属性的返回值，中英文用 - 分隔 | block | 否 | @returns 是否为空数组 - is empty array |
 
 其他说明
-- 参考 `\_\_docs\_\_/index.md` 文档内 API 章节，根据其内 api 的描述在对应 Props 类型中添加 TSDoc
+- 参考 `__docs__/index.md` 文档内 API 章节，根据其内 api 的描述在对应 Props 类型中添加 TSDoc
 - 原先未在 index.md 中声明的属性，添加 @skip 标签
-- 英文文案优先参考 `\_\_docs\_\_/index.en-us.md` 内的
+- 英文文案优先参考 `__docs__/index.en-us.md` 内的
 - 过长属性描述使用 @remarks 标签承载，属性主要描述要求简短直接
 - TSDoc 内 HTML 特殊字符需要使用 `\` 转义
 
@@ -111,7 +111,7 @@ npm run api date-picker
 - 移除旧的测试工具代码
 - 使用 Cypress 工具提供的 api 执行渲染、查询、断言、事件模拟等操作
 - 对存量用例进行 Review，修正补全无效或错误的用例
-- a11y-spec.tsx 用例使用工具类 `util/\_\_tests\_\_/a11y/validate`，参考 [`button a11y-spec.tsx`](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/a11y-spec.tsx)
+- a11y-spec.tsx 用例使用工具类 `util/__tests__/a11y/validate`，参考 [`button a11y-spec.tsx`](https://github.com/alibaba-fusion/next/blob/master/components/button/__tests__/a11y-spec.tsx)
 - 保证用例通过测试、ts 类型校验、eslint 校验
 
 ### 测试脚本
