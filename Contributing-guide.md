@@ -8,10 +8,9 @@
 
 ## 分支管理
 
-* 日常 bug 修复，向 master 提交 pull request
-~~* 每月新开一个如 feature/1.10.0 分支，新增功能向该分支提交 pull request~~
+* 日常 bug 修复、优化、小功能，向 master 提交 pull request
 
-> v1 版本停止于 1.27.x，基于 v1 版本的 PR 请直接向 master 提交即可
+> v1 版本停止于 1.27.x，并停止新增组件，为 2.x 做准备
 
 ## 创建 Issue
 
