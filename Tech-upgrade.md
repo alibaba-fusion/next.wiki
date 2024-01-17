@@ -135,11 +135,9 @@ Cypress 事件交互：https://docs.cypress.io/guides/core-concepts/interacting-
 
 1. 渲染
 ```tsx
-describe('xx', () => {
-	it('xxx', () => {
+it('xxx', () => {
     cy.mount(<Button>按钮</Button>);
     // ...some assertions
-  });
 });
 ```
 2. 修改 props
@@ -148,8 +146,7 @@ import React from 'react';
 import { MountReturn } from 'cypress/react';
 
 // 某些情况需要测试组件 props 变化时的行为是否符合预期，则需要保留组件实例的情况下调整 props
-describe('xx', () => {
-  it('xxx', () => {
+it('xxx', () => {
     cy.mount(<Button type="primary">重要按钮</Button>).as('btn');
     // do some assertions for primary btn...
 
@@ -161,24 +158,20 @@ describe('xx', () => {
 
     // 若不保留组件实例调整 props，直接重新 cy.mount 即可
     // cy.mount(<Button type="secondary"></Button>)
-  });
 });
 ```
 
 3. 检测元素是否存在
 ```tsx
-describe('xx', () => {
-	it('xxx', () => {
+it('xxx', () => {
     cy.mount(<Button>按钮</Button>)
     // cy.get 始终从根节点开始寻找元素
     cy.get('.next-btn');
-  });
 });
 ```
 4. 在指定元素内查找子节点
 ```tsx
-describe('xx', () => {
-	it('xxx', () => {
+it('xxx', () => {
     cy.mount((
       <div>
         <div className="box1">
@@ -190,26 +183,22 @@ describe('xx', () => {
     ));
     // find 只会从前面获取到的元素内寻找
     cy.get('.box1').find('.next-btn');
-  });
 });
 ```
 
 5. 断言元素属性
 ```tsx
-describe('xx', () => {
-	it('xxx', () => {
+it('xxx', () => {
     cy.mount(<Button disabled>按钮</Button>)
     cy.get('.next-btn').should('have.attr', 'disabled');
     cy.get('.next-btn').should('not.have.attr', 'href');
     cy.get('.next-btn').should('have.attr', 'name', 'value');
-  });
 });
 ```
 
 6. 断言元素数量
 ```tsx
-describe('xx', () => {
-	it('xxx', () => {
+it('xxx', () => {
     cy.mount((
       <div>
       	<Button>按钮 1</Button>
@@ -217,14 +206,12 @@ describe('xx', () => {
     	</div>
     ))
     cy.get('.next-btn').should('have.length', 2);
-  });
 });
 ```
 
 7. 触发事件
 ```tsx
-describe('xx', () => {
-	it('xxx', () => {
+it('xxx', () => {
     const onClick = cy.spy();
     cy.mount(<Button onClick={onClick}>按钮</Button>)
     cy.get('.next-btn').click(1);
@@ -235,22 +222,23 @@ describe('xx', () => {
         cy.wrap(onClick).should('have.callCount', 2);
         cy.wrap(onClick.getCall(1)).should('be.calledWith', '1')
     });
-  });
 });
 ```
 
 8. 延迟执行
 ```tsx
-// 常用于代码中有 setTimeout 情况
-// 开始计时
-cy.clock();
-// ... do something
-// ...
+it('xx', () => {
+  // 常用于代码中有 setTimeout 情况
+  // 开始计时
+  cy.clock();
+  // ... do something
+  // ...
 
-// 500ms 后结束计时
-cy.tick(500);
-// ... do something
-// ...
+  // 500ms 后结束计时
+  cy.tick(500);
+  // ... do something
+  // ...
+})
 ```
 
 ### 示例
