@@ -72,7 +72,7 @@ git checkout -b fix-issue-100
 
 在完成上述操作并且使用 `npm install` 安装完依赖后，你还可以运行下面几个常用的命令：
 
-* `npm run dev date-picker` 启动指定组件的调试页面
+* `npm run start date-picker` 启动指定组件的调试页面
 
 * `npm run test:head` 在浏览器内调试测试用例
 
